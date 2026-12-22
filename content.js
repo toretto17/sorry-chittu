@@ -90,7 +90,7 @@ window.SORRY_CONTENT = {
     hint: 'Ek ek karke kholo — har card ke peeche ek baat rakhi hai.',
     items: [
       'Tumhari woh “hehehe” wali hassi — main usi ke liye sab theek karna chahta hoon.',
-      'Mujhe bhi sikha do na — main toh noob ka bhi noob hoon, par khel lunga. 🙂',
+      'Mujhe bhi BGMI sikha do na — main toh noob ka bhi noob hoon, par khel toh lunga. 🙂',
       'Mujhe koi argument ya baat nahi jeetni. Tum in sab cheezon se kahin zyada important ho.',
       'Main tumhe sunna chahta hoon, aur tumhe pehle se kahin behtar samajhna chahta hoon.',
       'Pata hai main easy nahi hoon, kabhi kabhi over bhi kar jaata hoon — par jo karta hoon, humare liye karta hoon.',
@@ -156,7 +156,7 @@ window.SORRY_CONTENT = {
       src: 'assets/song.mp3',
       heading: 'Jaane se pehle…',
       button: 'Ek baat aur 🎵',
-      thanks: 'Thank you, Chittu. 🤍',
+      thanks: 'Take care, Chittu. Miss you. 🤍',
       volumeHint: 'Awaaz thodi tez kar lena 🎧',
       failed: 'Lagta hai gaana chal nahi paaya — awaaz badha ke ek baar aur try karo.',
       retry: 'Phir se bajao 🎵',
