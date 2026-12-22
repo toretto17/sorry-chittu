@@ -44,7 +44,7 @@ particle effects.
 ## Hosting
 
 GitHub Pages, from branch `main`, folder `/`:
-https://toretto17.github.io/a-little-sorry/
+https://toretto17.github.io/sorry-chittu/
 
 Static hosting, so the laptop can be off. Pushing to `main` updates the live
 page at the same address. `noindex` and `robots.txt` discourage search engines;

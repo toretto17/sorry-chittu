@@ -2,7 +2,108 @@
 /* Each new screen focuses its heading so a screen reader announces it. The
    heading is not something she can tab to, so the ring that comes with that is
    a stray blue box around the first line she reads. */
-#app h1:focus,#app h2:focus{outline:none}.primary{background:var(--ink);color:white;border-color:var(--ink)}.primary:hover{background:#6d3b5b}button:disabled{cursor:default;opacity:.6;transform:none}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:25px 0}.center{max-width:760px;margin:50px auto;text-align:center}.center p{margin:20px auto}.signature{font:italic 28px Georgia,serif}.reaction{padding:20px;border-radius:16px;background:#f7e7ed;min-height:65px}.decoration{position:fixed;right:4%;top:35%;font-size:70px;color:#e5becd;z-index:-1}footer{width:min(1060px,100%);padding:20px 25px 35px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:14px}footer button{font-size:14px;padding:8px 15px} [hidden]{display:none!important}@media(max-width:700px){main{margin:10px auto}.hero{grid-template-columns:1fr;gap:25px}.hero .photo{order:-1}.photo img{height:300px;border-radius:100px 100px 20px 20px}.caption{font-size:19px}.hero h1{font-size:50px}.center{margin:35px auto}footer{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#app h1:focus,#app h2:focus{outline:none}
+
+/* ---------------------------------------------------------------------------
+   The opening card
+
+   One card on a soft wash, and nothing else competing with it. Everything here
+   is sized off the viewport height as well as the width, because the whole
+   card has to survive on a short phone in landscape without scrolling away the
+   one control she is being asked to use.
+   --------------------------------------------------------------------------- */
+.sorry-stage{min-height:calc(100svh - 110px);display:grid;place-items:center;padding:10px 0}
+.sorry-card{width:min(430px,100%);background:#fff;border-radius:34px;padding:clamp(22px,4vw,34px) clamp(20px,4vw,30px) clamp(26px,4vw,34px);box-shadow:0 28px 70px rgba(141,88,110,.22),0 4px 14px rgba(141,88,110,.08);text-align:center}
+.sorry-art{width:min(235px,54vw);height:auto;display:block;margin:0 auto 2px}
+/* A fixed sparkle pinned to the right of the window. It sat on top of whatever
+   text happened to be there and read as a rendering fault rather than
+   decoration, so the cards carry the prettiness instead. */
+.decoration{display:none}
+/* The script face is what makes this read as a card rather than a form. It is
+   a webfont, so a serif that exists everywhere is named behind it. */
+.sorry-card .sorry-heading{font-family:'Dancing Script','Snell Roundhand',Georgia,cursive;font-size:clamp(40px,10vw,54px);font-weight:700;line-height:1.05;letter-spacing:0;color:#e2688c;margin:4px 0 12px}
+.sorry-body{font-size:clamp(15px,3.9vw,17px);line-height:1.6;color:#7b7280;margin:0 auto;max-width:30ch}
+
+/* ---------------------------------------------------------------------------
+   Slide to let him in
+   --------------------------------------------------------------------------- */
+.slide-lock{margin:26px auto 4px;width:100%}
+.slide-track{position:relative;height:62px;border-radius:999px;background:#fbe7ee;border:1px solid #f3d2de;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.slide-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#fbd0e0,#f3a8c4)}
+/* The handle parks at the left to begin with and at the right once she is
+   through, so the label has to be held clear of whichever end it occupies or
+   the first and last words disappear underneath it. */
+.slide-label{position:relative;z-index:1;font-size:12.5px;letter-spacing:.11em;text-transform:uppercase;color:#b4708c;padding-left:62px;padding-right:8px;pointer-events:none;animation:slideShimmer 2.3s ease-in-out infinite}
+.slide-handle{position:absolute;left:5px;top:5px;width:52px;height:52px;border-radius:50%;z-index:2;display:grid;place-items:center;font-size:24px;color:#fff;background:linear-gradient(145deg,#f07da3,#dd5582);box-shadow:0 8px 20px rgba(221,85,130,.42);cursor:grab;user-select:none;-webkit-user-select:none;
+  /* Without this the browser claims the drag as a page scroll and the handle
+     never moves on a phone. */
+  touch-action:none;
+  transition:transform .4s cubic-bezier(.2,.9,.3,1.25),background .3s ease}
+.slide-lock.is-dragging .slide-handle{cursor:grabbing;transition:none}
+.slide-handle:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+.slide-lock.is-active .slide-label{animation:none}
+.slide-lock.is-unlocked .slide-handle{background:linear-gradient(145deg,#8ad6a8,#4fae77);box-shadow:0 8px 20px rgba(79,174,119,.4);cursor:default}
+.slide-lock.is-unlocked .slide-label{padding-left:10px;padding-right:62px;text-transform:none;letter-spacing:.01em;font-size:15px;color:#3f6b52;animation:none}
+/* ---------------------------------------------------------------------------
+   The question cards
+
+   Same card as the opening, so the page reads as one object she is moving
+   through rather than two designs stitched together.
+   --------------------------------------------------------------------------- */
+.question-card{padding:clamp(26px,5vw,38px) clamp(20px,4vw,32px)}
+.question-progress{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#d2a3b8;margin:0 0 14px}
+.question-card .question-title,.cards-card .question-title{font-family:'Dancing Script','Snell Roundhand',Georgia,cursive;font-size:clamp(34px,8.2vw,46px);font-weight:700;line-height:1.12;letter-spacing:0;color:#e2688c;margin:0 0 14px}
+.question-subtext{font-size:clamp(14px,3.7vw,16px);font-style:normal;line-height:1.6;color:#8b8290;margin:0 auto;max-width:32ch}
+.sorry-card .actions{justify-content:center;gap:11px;margin:24px 0 0}
+.sorry-card .actions button{border-radius:999px;padding:14px 24px;font-size:15px;background:#fff;border:1px solid #f1cbda;color:#9a6a81;box-shadow:0 4px 12px rgba(201,141,171,.14)}
+.sorry-card .actions button:hover{background:#fdeef3;transform:translateY(-2px)}
+/* Pink is reserved for the one button that moves her forward. When every
+   choice is pink the card stops telling her anything. */
+.sorry-card .actions button.primary,.sorry-card>button.primary{background:linear-gradient(145deg,#f07da3,#dd5582);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(221,85,130,.34)}
+.sorry-card .actions button.primary:hover,.sorry-card>button.primary:hover{background:linear-gradient(145deg,#ee6e98,#d44a79)}
+/* Answers that are simply two honest options are weighted the same as each
+   other, so neither is nudged at her. */
+.sorry-card .stationary-choices button,.sorry-card .stationary-choices button.primary{background:#fff;border:1px solid #f1cbda;color:#9a6a81;box-shadow:0 4px 12px rgba(201,141,171,.14)}
+.sorry-card .stationary-choices button:hover,.sorry-card .stationary-choices button.primary:hover{background:#fdeef3}
+.sorry-card>button.primary{display:block;margin:20px auto 0;border-radius:999px;padding:14px 30px;font-size:15px}
+.sorry-card .reaction{margin:18px 0 0;padding:16px 18px;border-radius:20px;background:#fdeef3;color:#7d5668;font-size:15px;line-height:1.55;min-height:0}
+.sorry-card .answer-followup{margin:10px 0 0;font-size:14px;color:#9a7286}
+/* ---------------------------------------------------------------------------
+   The six cards
+   --------------------------------------------------------------------------- */
+.cards-card{width:min(660px,100%)}
+.reveal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:24px 0 0}
+.reveal-tile{position:relative;aspect-ratio:1/1.14;padding:0;border:0;background:none;box-shadow:none;perspective:1000px;cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.3,1.05),opacity .45s ease}
+.reveal-tile:hover{background:none;transform:translateY(-3px)}
+.reveal-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .66s cubic-bezier(.2,.8,.3,1.08)}
+.reveal-tile.is-open .reveal-inner{transform:rotateY(180deg)}
+/* The open card steps forward and the rest step back, so it is obvious that
+   she is being handed one thing at a time. */
+.reveal-tile.is-open{transform:scale(1.05);z-index:2}
+.reveal-grid.has-open .reveal-tile:not(.is-open){opacity:.72;transform:scale(.96)}
+/* backface-visibility is what keeps the message hidden behind the heart. */
+.reveal-front,.reveal-back{position:absolute;inset:0;border-radius:22px;display:grid;place-items:center;padding:14px;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.reveal-front{gap:7px;align-content:center;background:linear-gradient(150deg,#ffeaf1 0%,#fac8da 52%,#f2a3c1 100%);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 22px rgba(221,125,163,.22),inset 0 1px 0 rgba(255,255,255,.9)}
+/* A soft bloom behind the heart, so the closed side is not a flat pink square. */
+.reveal-front::after{content:'';position:absolute;width:74%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.42),transparent 70%)}
+.reveal-heart{position:relative;font-size:30px;color:#e8789f;text-shadow:0 3px 7px rgba(214,99,142,.28);animation:cardBeat 2.6s ease-in-out infinite}
+.reveal-tap{position:relative;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#b45f84;opacity:.9}
+.reveal-tile:nth-child(2n) .reveal-heart{animation-delay:.5s}
+.reveal-tile:nth-child(3n) .reveal-heart{animation-delay:1s}
+/* Read cards keep a paler face so the unopened ones still invite a tap. */
+.reveal-tile.is-read .reveal-front{background:linear-gradient(150deg,#fffafc 0%,#fdeef4 100%)}
+.reveal-tile.is-read .reveal-heart{color:#eeb4c8;animation:none}
+.reveal-tile.is-read .reveal-tap{opacity:0}
+.reveal-back{background:linear-gradient(170deg,#fffdfd,#fff4f8);border:1px solid #f6dde6;color:#6f4f5f;font-size:13px;line-height:1.5;transform:rotateY(180deg);box-shadow:0 14px 30px rgba(201,120,158,.26);overflow:auto}
+.reveal-back::before{content:'“';position:absolute;top:2px;left:12px;font-family:Georgia,serif;font-size:34px;line-height:1;color:#f3cedc}
+.reveal-tile:focus-visible{outline:3px solid var(--rose);outline-offset:4px;border-radius:22px}
+.sorry-card .change-answer{display:block;margin:16px auto 0;border-radius:999px;padding:12px 22px;font-size:14px;background:#fff;border:1px solid #f1cbda;color:#9a6a81}
+@keyframes cardBeat{0%,100%{transform:scale(1)}18%{transform:scale(1.14)}34%{transform:scale(1)}52%{transform:scale(1.09)}}
+@media(min-width:640px){.reveal-grid{grid-template-columns:repeat(3,1fr)}.reveal-back{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.reveal-inner,.reveal-tile{transition:none}.reveal-heart{animation:none}}
+@keyframes slideShimmer{0%,100%{opacity:.5}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.slide-label{animation:none}.slide-handle{transition:none}}
+@media(max-width:700px){.sorry-stage{min-height:calc(100svh - 96px)}}.primary{background:var(--ink);color:white;border-color:var(--ink)}.primary:hover{background:#6d3b5b}button:disabled{cursor:default;opacity:.6;transform:none}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:25px 0}.center{max-width:760px;margin:50px auto;text-align:center}.center p{margin:20px auto}.signature{font:italic 28px Georgia,serif}.reaction{padding:20px;border-radius:16px;background:#f7e7ed;min-height:65px}.decoration{position:fixed;right:4%;top:35%;font-size:70px;color:#e5becd;z-index:-1}footer{width:min(1060px,100%);padding:20px 25px 35px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:14px}footer button{font-size:14px;padding:8px 15px} [hidden]{display:none!important}@media(max-width:700px){main{margin:10px auto}.hero{grid-template-columns:1fr;gap:25px}.hero .photo{order:-1}.photo img{height:300px;border-radius:100px 100px 20px 20px}.caption{font-size:19px}.hero h1{font-size:50px}.center{margin:35px auto}footer{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .together-counter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px auto 30px;max-width:640px}.counter-cell{background:#fff;border:1px solid #ead3da;border-radius:18px;padding:18px 5px}.counter-cell strong{display:block;font:clamp(28px,6vw,48px)/1.2 Georgia,serif;font-variant-numeric:tabular-nums}.counter-cell span{font-size:14px;color:#785d73}.counter-caption{font-style:italic}.playful-choices{position:relative;display:block;height:200px;max-width:560px;margin:25px auto;border:0;border-radius:28px;background:radial-gradient(ellipse,#f7dce577,transparent 72%);isolation:isolate}.playful-choices .primary,.runaway-no{position:absolute;top:55px;width:44%;min-height:70px;padding:12px 10px;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,3.5vw,17px);line-height:1.4}.playful-choices .primary{left:4%;z-index:2;box-shadow:0 8px 25px #462b4518}.runaway-no{left:52%;touch-action:none;user-select:none;transition:none;background:#fff}.runaway-no:hover{transform:none}.heart-reaction{position:relative;isolation:isolate}.heart-burst{position:absolute;left:50%;top:25%;width:0;height:0;pointer-events:none;z-index:3}.heart-particle{position:absolute;left:-12px;top:-12px;color:#cb4979;font-size:26px;opacity:0;animation:heart-flight 1.6s ease-out var(--delay) both}@keyframes heart-flight{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--turn)) scale(1.25)}}@media(prefers-reduced-motion:reduce){.heart-particle{animation:none}.heart-burst{display:none}}
 @media(max-width:420px){.together-counter{gap:6px}.counter-cell{padding:14px 3px}.counter-cell span{font-size:13px}}
@@ -69,9 +170,38 @@
 .flower-0{left:0;top:12px;transform:rotate(-18deg)}.flower-1{right:0;top:70px;animation-delay:.8s}.flower-2{left:0;bottom:90px;animation-delay:1.6s}.flower-3{right:5px;bottom:25px;transform:rotate(16deg);animation-delay:.4s}
 @keyframes letter-open{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes flower-sway{0%,100%{translate:0 0}50%{translate:0 -7px}}
-@media(max-width:600px){.finale-chapter{padding:20px 8px 40px}.finale-letter{padding:30px 23px}.finale-letter p{font-size:18px;line-height:1.85}.finale-flower{font-size:25px}.flower-2{left:-5px}.flower-1{right:-5px}}
+@media(max-width:600px){.finale-chapter{padding:14px 8px 24px}.finale-letter{padding:24px 23px}.finale-letter h1{margin:10px 0 22px}.finale-page{min-height:5.2em}.finale-bunny{margin-top:18px}.finale-letter p{font-size:18px;line-height:1.85}.finale-flower{font-size:25px}.flower-2{left:-5px}.flower-1{right:-5px}}
 @media(prefers-reduced-motion:reduce){.finale-letter,.finale-flower{animation:none}}
 
+/* Paced letter: one short paragraph at a time, with dots so she can see how
+   little is left rather than guessing. */
+/* The closing song screen. The notes only drift once she has pressed play. */
+.song-screen{position:relative;overflow:hidden}
+.song-screen h1{font:clamp(34px,6vw,54px)/1.2 Georgia,serif;color:#8d3f62}
+.song-notes{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .9s ease}
+.song-screen.is-playing .song-notes{opacity:1}
+.song-note{position:absolute;bottom:-10%;opacity:0}
+.song-screen.is-playing .song-note{animation:noteFloat 7.5s ease-in-out infinite}
+.song-hint{font-size:14px;color:#b08098;letter-spacing:.02em;margin:0 auto 22px}
+.song-trouble{font-size:15px;line-height:1.5;color:#a3576f;background:#fdeef3;border:1px solid #f3cedc;border-radius:16px;padding:14px 18px;margin:20px auto;max-width:34ch}
+.song-thanks{font:italic clamp(22px,5vw,32px)/1.5 Georgia,serif;color:#a84a70;margin:30px auto;animation:pageIn .9s ease-out}
+.song-screen.is-playing{animation:songGlow 5s ease-in-out infinite}
+@keyframes noteFloat{0%{transform:translateY(0) rotate(-8deg);opacity:0}12%{opacity:.85}88%{opacity:.6}100%{transform:translateY(-105vh) rotate(10deg);opacity:0}}
+@keyframes songGlow{0%,100%{background:radial-gradient(ellipse at 50% 60%,#fbe2ea00,transparent 60%)}50%{background:radial-gradient(ellipse at 50% 60%,#fbe2ea99,transparent 65%)}}
+@media(prefers-reduced-motion:reduce){.song-screen.is-playing,.song-screen.is-playing .song-note{animation:none}.song-screen.is-playing .song-note{opacity:.7}}
+
+/* The paced letter is short enough to fit a phone, so the full-height body
+   would add a 20px scroll bounce under it for nothing. */
+body:has(.finale-page){min-height:0}
+.finale-page{min-height:5.6em;display:flex;align-items:center;animation:pageIn .5s ease-out}
+.finale-page:focus{outline:none}
+.letter-dots{display:flex;justify-content:center;gap:7px;margin:26px 0 4px}
+.letter-dot{width:7px;height:7px;border-radius:50%;background:#f0d6e0;transition:background .3s ease,transform .3s ease}
+.letter-dot.is-done{background:#e2688c;transform:scale(1.18)}
+.letter-more{display:block;margin:14px auto 0;border-radius:999px;padding:11px 30px;font-size:15px;background:#fff;border:1px solid #f1cbda;color:#b05d81;letter-spacing:.04em}
+.letter-more:hover{background:#fdeef3}
+@keyframes pageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.finale-page{animation:none}}
 .finale-letter .finale-verse{font-style:italic;line-height:1.8;border-left:2px solid #e4b3c7;padding-left:18px;margin:28px 0;color:#765064}
 
 /* Separate final screens keep the last button visible without scrolling. */
